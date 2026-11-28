@@ -1,0 +1,581 @@
+{
+ "split": "test",
+ "values": {
+  "decision-v7": {
+   "v7base": {
+    "acc": 0.8266666666666667,
+    "nll": 0.5649710715129881,
+    "ece": 0.09643638760423169,
+    "brier": 0.25802666435775534,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/v7base-decision"
+   },
+   "baseline": {
+    "acc": 0.8275,
+    "nll": 0.5486308190074415,
+    "ece": 0.09028532982906605,
+    "brier": 0.25936322448553234,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/baseline-decision",
+    "reference": "v7base",
+    "delta_acc": {
+     "value": 0.0008,
+     "ci95": [
+      -0.0133,
+      0.0142
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0163,
+     "ci95": [
+      -0.0491,
+      0.0159
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0013,
+     "ci95": [
+      -0.0125,
+      0.015
+     ]
+    }
+   },
+   "a1": {
+    "acc": 0.83,
+    "nll": 0.543458643725447,
+    "ece": 0.09096539851555599,
+    "brier": 0.25415562349913395,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1-decision",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0025,
+     "ci95": [
+      -0.0108,
+      0.015
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0052,
+     "ci95": [
+      -0.0369,
+      0.0254
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0052,
+     "ci95": [
+      -0.0192,
+      0.0092
+     ]
+    }
+   },
+   "a2": {
+    "acc": 0.8333333333333334,
+    "nll": 0.6168152535761853,
+    "ece": 0.09771135669583621,
+    "brier": 0.25898148874772126,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a2-decision",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0058,
+     "ci95": [
+      -0.0092,
+      0.0208
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0682,
+     "ci95": [
+      0.0197,
+      0.1226
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0004,
+     "ci95": [
+      -0.0187,
+      0.0187
+     ]
+    }
+   },
+   "a1a2": {
+    "acc": 0.8366666666666667,
+    "nll": 0.5963436684762717,
+    "ece": 0.10022952490246276,
+    "brier": 0.2625773143296513,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-decision",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0092,
+     "ci95": [
+      -0.005,
+      0.0242
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0477,
+     "ci95": [
+      0.0032,
+      0.0919
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0032,
+     "ci95": [
+      -0.0145,
+      0.0205
+     ]
+    }
+   },
+   "c1": {
+    "acc": 0.8441666666666666,
+    "nll": 0.5852999388571116,
+    "ece": 0.08801573900308828,
+    "brier": 0.24767034590218895,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/c1-decision",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0167,
+     "ci95": [
+      0.0025,
+      0.0317
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0367,
+     "ci95": [
+      -0.0065,
+      0.0858
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0117,
+     "ci95": [
+      -0.0281,
+      0.0066
+     ]
+    }
+   },
+   "baseline-s3": {
+    "acc": 0.8183333333333334,
+    "nll": 0.5534162616915772,
+    "ece": 0.09583926616329365,
+    "brier": 0.2660831650244086,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s3-decision"
+   },
+   "a1-s3": {
+    "acc": 0.825,
+    "nll": 0.5492101220361917,
+    "ece": 0.08729891150275014,
+    "brier": 0.25899147910254217,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0067,
+     "ci95": [
+      -0.0067,
+      0.02
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0042,
+     "ci95": [
+      -0.0339,
+      0.0272
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0071,
+     "ci95": [
+      -0.0205,
+      0.0071
+     ]
+    }
+   },
+   "a2-s3": {
+    "acc": 0.8308333333333333,
+    "nll": 0.6349369712068899,
+    "ece": 0.10566020853093434,
+    "brier": 0.26912163753401497,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a2-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0125,
+     "ci95": [
+      -0.0025,
+      0.0267
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0815,
+     "ci95": [
+      0.0309,
+      0.1356
+     ]
+    },
+    "delta_brier": {
+     "value": 0.003,
+     "ci95": [
+      -0.0171,
+      0.0225
+     ]
+    }
+   },
+   "a1a2-s3": {
+    "acc": 0.8266666666666667,
+    "nll": 0.653796508514369,
+    "ece": 0.10838968792807552,
+    "brier": 0.2774830752761465,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0083,
+     "ci95": [
+      -0.0075,
+      0.0233
+     ]
+    },
+    "delta_nll": {
+     "value": 0.1004,
+     "ci95": [
+      0.0498,
+      0.1501
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0114,
+     "ci95": [
+      -0.008,
+      0.0306
+     ]
+    }
+   },
+   "c1-s3": {
+    "acc": 0.8241666666666667,
+    "nll": 0.6372700146279354,
+    "ece": 0.11402347694402748,
+    "brier": 0.27645038902522356,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/test/c1-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0058,
+     "ci95": [
+      -0.0108,
+      0.0225
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0839,
+     "ci95": [
+      0.0295,
+      0.1388
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0104,
+     "ci95": [
+      -0.0109,
+      0.0315
+     ]
+    }
+   }
+  },
+  "transfer-v4": {
+   "v7base": {
+    "acc": 0.6692073170731707,
+    "nll": 0.9171350935825454,
+    "ece": 0.16255215308385945,
+    "brier": 0.47257592975448515,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/v7base-transfer"
+   },
+   "baseline": {
+    "acc": 0.6463414634146342,
+    "nll": 0.8462543521979671,
+    "ece": 0.15084054293053387,
+    "brier": 0.4686657131907798,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/baseline-transfer",
+    "reference": "v7base",
+    "delta_acc": {
+     "value": -0.0229,
+     "ci95": [
+      -0.0534,
+      0.0076
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0709,
+     "ci95": [
+      -0.1198,
+      -0.0257
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0039,
+     "ci95": [
+      -0.0312,
+      0.0213
+     ]
+    }
+   },
+   "a1": {
+    "acc": 0.6463414634146342,
+    "nll": 0.8885121695467052,
+    "ece": 0.15886184987439486,
+    "brier": 0.49630285723575457,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1-transfer",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0,
+     "ci95": [
+      -0.0351,
+      0.0351
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0423,
+     "ci95": [
+      -0.0096,
+      0.0983
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0276,
+     "ci95": [
+      -0.003,
+      0.0621
+     ]
+    }
+   },
+   "a2": {
+    "acc": 0.6524390243902439,
+    "nll": 0.9793066823890084,
+    "ece": 0.14929220781512098,
+    "brier": 0.4896091051974353,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a2-transfer",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0061,
+     "ci95": [
+      -0.0259,
+      0.0381
+     ]
+    },
+    "delta_nll": {
+     "value": 0.1331,
+     "ci95": [
+      0.0728,
+      0.1982
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0209,
+     "ci95": [
+      -0.0071,
+      0.0497
+     ]
+    }
+   },
+   "a1a2": {
+    "acc": 0.6539634146341463,
+    "nll": 0.8066884935925699,
+    "ece": 0.1408721416066767,
+    "brier": 0.464297984522303,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-transfer",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0076,
+     "ci95": [
+      -0.0259,
+      0.0427
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0396,
+     "ci95": [
+      -0.0963,
+      0.0161
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0044,
+     "ci95": [
+      -0.0339,
+      0.0249
+     ]
+    }
+   },
+   "c1": {
+    "acc": 0.6615853658536586,
+    "nll": 0.8941016420850827,
+    "ece": 0.17223200152722923,
+    "brier": 0.49457507699821673,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/c1-transfer",
+    "reference": "baseline",
+    "delta_acc": {
+     "value": 0.0152,
+     "ci95": [
+      -0.0168,
+      0.0473
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0478,
+     "ci95": [
+      -0.0125,
+      0.1092
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0259,
+     "ci95": [
+      -0.0068,
+      0.0586
+     ]
+    }
+   },
+   "baseline-s3": {
+    "acc": 0.6890243902439024,
+    "nll": 0.8757992101222403,
+    "ece": 0.12766110042072365,
+    "brier": 0.4514592327967282,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s3-transfer"
+   },
+   "a1-s3": {
+    "acc": 0.6692073170731707,
+    "nll": 0.8302462722642159,
+    "ece": 0.1241671973734436,
+    "brier": 0.4523470122117616,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0198,
+     "ci95": [
+      -0.0457,
+      0.0061
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0456,
+     "ci95": [
+      -0.0825,
+      -0.0071
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0009,
+     "ci95": [
+      -0.0184,
+      0.0213
+     ]
+    }
+   },
+   "a2-s3": {
+    "acc": 0.6737804878048781,
+    "nll": 0.9432978383651144,
+    "ece": 0.1643282438562563,
+    "brier": 0.4822009364044987,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a2-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0152,
+     "ci95": [
+      -0.0442,
+      0.0122
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0675,
+     "ci95": [
+      0.0183,
+      0.1206
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0307,
+     "ci95": [
+      0.007,
+      0.0558
+     ]
+    }
+   },
+   "a1a2-s3": {
+    "acc": 0.6661585365853658,
+    "nll": 0.8394199467058091,
+    "ece": 0.1383042476051647,
+    "brier": 0.460577685020783,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0229,
+     "ci95": [
+      -0.061,
+      0.0152
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0364,
+     "ci95": [
+      -0.1131,
+      0.0411
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0091,
+     "ci95": [
+      -0.0303,
+      0.0512
+     ]
+    }
+   },
+   "c1-s3": {
+    "acc": 0.6615853658536586,
+    "nll": 0.9271769565445666,
+    "ece": 0.1803904943601786,
+    "brier": 0.4995983347490059,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/test/c1-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0274,
+     "ci95": [
+      -0.0625,
+      0.0061
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0514,
+     "ci95": [
+      -0.0083,
+      0.1104
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0481,
+     "ci95": [
+      0.0178,
+      0.0807
+     ]
+    }
+   }
+  }
+ }
+}
