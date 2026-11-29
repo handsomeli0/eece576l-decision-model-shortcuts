@@ -59,7 +59,7 @@ def panel(ax, values, groups, title, present):
     ax.tick_params(colors=INK2, length=0, labelsize=9.5)
 
 
-def figure(suite, values, split, out, seeds=False, slice_=None):
+def figure(suite, values, split, out, seeds=None, slice_=None):
     present = [m for m, _ in MODELS if m in values]
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [2, 3]})
     fig.patch.set_facecolor(SURFACE)
@@ -71,7 +71,8 @@ def figure(suite, values, split, out, seeds=False, slice_=None):
     handles, labels = [handles[i] for i in order], [labels[i] for i in order]
     fig.legend(handles, labels, loc="upper left", ncol=len(handles), frameon=False, fontsize=9.5,
                labelcolor=INK, bbox_to_anchor=(0.003, 0.95))
-    what = "mean of seeds 2 and 3 vs same-seed baseline (95% joint bootstrap; dots = single seeds)" if seeds else "each fix vs the baseline (95% paired bootstrap)"
+    names = ", ".join(str(s) for s in seeds or [])
+    what = f"mean of seeds {names} vs same-seed baseline (95% joint bootstrap; dots = single seeds)" if seeds else "each fix vs the baseline (95% paired bootstrap)"
     fig.suptitle(f"{suite} {split}{'' if slice_ in (None, 'all') else ' [' + slice_ + ']'}: {what}", x=0.01, ha="left",
                  color=INK, fontsize=13, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.90))
@@ -92,7 +93,7 @@ def main():
     plt.rcParams["font.family"] = font()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     for suite, values in t["values"].items():
-        print(figure(suite, values, t["split"], out, seeds="seeds" in t, slice_=t.get("slice")))
+        print(figure(suite, values, t["split"], out, seeds=list(t.get("seeds") or []), slice_=t.get("slice")))
 
 
 if __name__ == "__main__":

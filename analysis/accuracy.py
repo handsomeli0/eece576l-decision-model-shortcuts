@@ -7,7 +7,7 @@ Point values are kev.benchmark's report.json "clean" block (clean questions of k
 equally): accuracy, NLL, ECE, Brier. Differences use Kev's own paired cluster bootstrap (kev.metrics.paired_bootstrap,
 micro, 2,000 resamples; a record's sibling questions move together), against the same-seed baseline:
     seed 2 variants (a1, a2, a1a2, c1)       vs baseline      (the stage-1 replication)
-    seed 3 variants (a1-s3, ...)             vs baseline-s3
+    seed N variants (a1-s3, a1-s4, ...)      vs baseline-sN
     baseline                                 vs v7base        (replication check)
 Dev mode has no v7base or seed-2 baseline run in runs/train; pass them with --extra name=dir (a kev.benchmark output
 directory without its -decision / -transfer suffix). Writes results/accuracy/table-<split>.{md,json}. Needs Kev (numpy).
@@ -15,6 +15,7 @@ directory without its -decision / -transfer suffix). Writes results/accuracy/tab
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -23,16 +24,17 @@ sys.path.insert(0, os.environ.get("KEV") or str(ROOT / "third_party" / "kev"))
 from kev.metrics import paired_bootstrap   # noqa: E402
 
 SUITES = {"decision": "decision-v7", "transfer": "transfer-v4"}
-ORDER = ["v7base", "baseline", "a1", "a2", "a1a2", "c1", "baseline-s3", "a1-s3", "a2-s3", "a1a2-s3", "c1-s3"]
+ORDER = ["v7base", "baseline", "a1", "a2", "a1a2", "c1"] + [f"{m}-s{s}" for s in (3, 4, 5) for m in ("baseline", "a1", "a2", "a1a2", "c1")]
 METRICS = [("acc", "acc", "{:.4f}"), ("nll", "NLL", "{:.4f}"), ("ece", "ECE", "{:.4f}"), ("brier", "Brier", "{:.4f}")]
 
 
 def reference(name):
     if name == "baseline":
         return "v7base"
-    if name in ("v7base", "baseline-s3"):
+    if name == "v7base" or re.fullmatch(r"baseline-s\d+", name):
         return None
-    return "baseline-s3" if name.endswith("-s3") else "baseline"
+    m = re.search(r"-s(\d+)$", name)
+    return f"baseline-s{m.group(1)}" if m else "baseline"
 
 
 def runs(split, extra):

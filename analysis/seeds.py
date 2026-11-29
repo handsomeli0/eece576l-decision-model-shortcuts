@@ -1,11 +1,11 @@
 """Each variant minus its own-seed baseline, for every seed, and the seed average with a joint group bootstrap.
 
-    python analysis/seeds.py --split dev                       # seeds 2 and 3 as laid out by the run scripts
+    python analysis/seeds.py --split dev                       # seed 2 plus every runs/e2s<N>/ (seeds 3, 4, ...)
     python analysis/seeds.py --split dev --slice policy
 
 A seed is (experiment directory of the variants, experiment directory and name of that seed's baseline):
     seed 2: variants in runs/e2/, baseline = runs/e1/baseline-*   (Kev's stage-1 recipe, our replication)
-    seed 3: variants in runs/e2s3/, baseline = runs/e2s3/baseline-*
+    seed N >= 3: variants in runs/e2sN/, baseline = runs/e2sN/baseline-*
 Every resample draws one set of state groups and applies it to every model and seed, so the interval of the average
 reflects question sampling; the spread between the per-seed columns shows seed-to-seed variation (two seeds are too
 few to put an interval on that). Writes results/seeds/table-<split>[-<slice>].{md,json}. Standard library only.
@@ -23,7 +23,8 @@ from analysis.metrics import ci, fr_stats, fr_units, headline, load_rows, pg_sta
 from analysis.table import SLICES, SUITES                           # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-SEEDS = {2: ("e2", "e1", "baseline"), 3: ("e2s3", "e2s3", "baseline")}
+SEEDS = {2: ("e2", "e1", "baseline"),
+         **{int(d.name[3:]): (d.name, d.name, "baseline") for d in sorted((ROOT / "runs").glob("e2s[0-9]*")) if d.name[3:].isdigit()}}
 MODELS = ["a1", "a2", "a1a2", "c1"]
 COLS = [("fr", "kev_seen.delta_fr", "dFR seen"), ("fr", "heldout.delta_fr", "dFR held-out"),
         ("pg", "S1.pg", "PG S1"), ("pg", "S2.pg", "PG S2"), ("pg", "S3.pg", "PG S3")]
@@ -88,12 +89,15 @@ def main():
     ap.add_argument("--boot", type=int, default=2000)
     a = ap.parse_args()
     what, keep_fr, keep_pg = SLICES[a.slice]
+    # only the seeds that have scored rows for this split (a seed can exist on dev before it is scored on test)
+    for s in [s for s, (exp, _, _) in SEEDS.items() if not list((ROOT / "runs" / exp).glob(f"*-{a.split}-fr"))]:
+        del SEEDS[s]
     lines, values = [], {}
     for short, suite in SUITES.items():
         tag = f"{short}-{a.split}"
         head = ["model"] + [label for _, _, label in COLS]
         lines += [f"\n### {suite} {a.split}, {what}: variant minus same-seed baseline",
-                  "\nEach cell: seed-average [95% joint bootstrap] (seed 2 / seed 3).\n",
+                  f"\nEach cell: seed-average [95% joint bootstrap] ({' / '.join(f'seed {s}' for s in SEEDS)}).\n",
                   "| " + " | ".join(head) + " |", "|---" * len(head) + "|"]
         for model in MODELS:
             res = {**compare(model, tag, "fr", keep_fr, a.boot), **compare(model, tag, "pg", keep_pg, a.boot)}

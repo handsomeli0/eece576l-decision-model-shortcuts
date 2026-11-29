@@ -12,16 +12,20 @@ scripts/e1.sh test
 for v in a1 a2 a1a2 c1; do
   if [ -d "$T/$v-s2" ]; then scripts/score.sh "$v" "$T/$v-s2" e2 test; else echo "skip $v-s2"; fi
 done
-# seed 3 (its baseline was trained through --data as "none")
-for v in none a1 a2 a1a2 c1; do
-  n=$([ $v = none ] && echo baseline || echo $v)
-  if [ -d "$T/$v-s3" ]; then scripts/score.sh "$n" "$T/$v-s3" e2s3 test; else echo "skip $v-s3"; fi
+# seeds 3 and up (their baselines were trained through --data as "none")
+for seed in 3 4 5; do
+  for v in none a1 a2 a1a2 c1; do
+    n=$([ $v = none ] && echo baseline || echo $v)
+    if [ -d "$T/$v-s$seed" ]; then scripts/score.sh "$n" "$T/$v-s$seed" e2s$seed test; fi
+  done
 done
 # accuracy, ECE, Brier, NLL on the locked test partitions of both suites
 mkdir -p runs/test
 models=("v7base=$V7BASE" "baseline=$BASELINE")
 for v in a1 a2 a1a2 c1; do models+=("$v=$T/$v-s2"); done
-for v in none a1 a2 a1a2 c1; do models+=("$([ $v = none ] && echo baseline || echo $v)-s3=$T/$v-s3"); done
+for seed in 3 4 5; do
+  for v in none a1 a2 a1a2 c1; do models+=("$([ $v = none ] && echo baseline || echo $v)-s$seed=$T/$v-s$seed"); done
+done
 for pair in "${models[@]}"; do
   name=${pair%%=*}; run=${pair#*=}
   [ "$name" = v7base ] || [ -d "$run" ] || continue

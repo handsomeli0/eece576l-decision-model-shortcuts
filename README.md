@@ -50,11 +50,11 @@ probes/review/         a 50-item sample for hand-checking (sample-50.md)
 augment/make.py        A1, A2, A1+A2, C1 training files
 analysis/metrics.py    FR, ΔFR, balanced accuracy, AUC, AUROC, PG, inconsistency, group bootstrap
 analysis/table.py      Tables 1 and 2 (Markdown plus a JSON of every value)
-analysis/seeds.py      every variant minus its same-seed baseline, per seed and averaged (seeds 2 and 3)
+analysis/seeds.py      every variant minus its same-seed baseline, per seed and averaged (seed 2 plus every runs/e2sN)
 analysis/figures.py    presentation figures from those JSON files
 analysis/accuracy.py   Kev benchmark accuracy, NLL, ECE, Brier per model, and each variant minus its baseline
 scripts/               env.sh (paths and the training recipe), prepare.sh, check_kev.sh, check_data_path.sh,
-                       e1.sh, train.sh, score.sh, test_all.sh, export_train.py
+                       e1.sh, train.sh, score.sh, seed.sh, test_all.sh, export_train.py
 third_party/kev        Kev at the pinned commit (git submodule)
 runs.md                log of every GPU run
 ```
@@ -76,6 +76,9 @@ scripts/score.sh a1 runs/train/a1-s2 e2 dev
 python analysis/table.py --exp e2 --split dev --reference baseline --reference-exp e1
 scripts/tables.sh dev               # every table, including slices (policy, nodef, ...), and the figures
 ```
+
+Another replicate seed: `scripts/seed.sh 4` trains and scores every variant on dev into `runs/e2s4/`; the seed tables
+and figures then include it automatically.
 
 The test splits are scored once, at the end, for every model (seed 2 and seed 3): `scripts/test_all.sh` (about 8.5 h
 on an 8 GB GPU; it skips finished steps, so it can be restarted). It ends with `analysis/accuracy.py --split test` and
