@@ -28,3 +28,15 @@ Hardware: RTX 4060 8 GB, WSL2 Ubuntu 24.04, torch 2.8.0+cu128, triton 3.7.1, fla
 | 2026-11-28 | `runs/e2s3/a1a2-*-test-*` | E2 seed 3 a1a2: test probes (FR + PG, both suites) | 2,272 s | | | dv7 fr 1083, dv7 pg 102, tv4 fr 1022, tv4 pg 65 s |
 | 2026-11-28 | `runs/e2s3/c1-*-test-*` | E2 seed 3 c1: test probes (FR + PG, both suites) | 2,319 s | | | dv7 fr 1074, dv7 pg 108, tv4 fr 1063, tv4 pg 74 s |
 | 2026-11-28 | `scripts/test_all.sh` | one-time test-split run: all probes, 22 kev.benchmark --allow-test reports, accuracy.py, tables.sh test | 31,594 s | | results/accuracy, results/*/table-test* | started 07:20 UTC |
+| 2026-11-29 | `runs/train/none-s4` | E2 baseline (none, through --data), seed 4, same flags (`scripts/seed.sh 4`) | 6,425 s (3,144 steps, 30,294 records) | 4.67 GiB | decision-v7 dev 0.8228, transfer-v4 dev 0.6387 | trained before the 2026-11-29 17:14 UTC unclean reboot; its dev scoring was redone on resume |
+| 2026-11-30 | `runs/train/a1-s4` | E2 A1, seed 4, same flags (`scripts/seed.sh 4`) | 6,555 s (3,144 steps, 30,262 records) | 4.70 GiB | decision-v7 dev 0.8220, transfer-v4 dev 0.6418 |  |
+| 2026-11-30 | `runs/train/c1-s4` | E2 C1, seed 4, same flags (`scripts/seed.sh 4`) | 8,693 s (4,450 steps, 40,742 records) | 4.77 GiB | decision-v7 dev 0.8054, transfer-v4 dev 0.6448 |  |
+| 2026-11-30 | `runs/train/a2-s4` | E2 A2, seed 4, same flags (`scripts/seed.sh 4`) | 8,756 s (4,450 steps, 40,742 records) | 4.77 GiB | decision-v7 dev 0.8117, transfer-v4 dev 0.5976 |  |
+| 2026-12-01 | `runs/train/a1a2-s4` | E2 A1+A2, seed 4, same flags (`scripts/seed.sh 4`) | 8,798 s (4,450 steps, 40,784 records) | 4.66 GiB | decision-v7 dev 0.8125, transfer-v4 dev 0.6143 |  |
+| 2026-11-30 | `runs/e2s4/baseline-*-test-*` | E2 seed 4 baseline: test probes (FR + PG, both suites) | 2,271 s | | | dv7 fr 1081, dv7 pg 98, tv4 fr 1017, tv4 pg 75 s |
+| 2026-11-30 | `runs/e2s4/a1-*-test-*` | E2 seed 4 a1: test probes (FR + PG, both suites) | 2,285 s | | | dv7 fr 1102, dv7 pg 96, tv4 fr 1013, tv4 pg 74 s |
+| 2026-11-30 | `runs/e2s4/c1-*-test-*` | E2 seed 4 c1: test probes (FR + PG, both suites) | 2,260 s | | | dv7 fr 1081, dv7 pg 102, tv4 fr 1008, tv4 pg 69 s |
+| 2026-11-30 | `runs/e2s4/a2-*-test-*` | E2 seed 4 a2: test probes (FR + PG, both suites) | 2,299 s | | | dv7 fr 1097, dv7 pg 98, tv4 fr 1028, tv4 pg 76 s |
+| 2026-11-30 | `runs/e2s4/a1a2-*-test-*` | E2 seed 4 a1a2: test probes (FR + PG, both suites) | 2,304 s | | | dv7 fr 1098, dv7 pg 99, tv4 fr 1026, tv4 pg 81 s |
+| 2026-11-30 | `scripts/test_all.sh` (phase 1) | seed-4 baseline, a1, c1 on the test probes, kev.benchmark --allow-test on both suites, accuracy.py, tables.sh test | 9,865 s | | results/e2s4, results/seeds, results/accuracy | 16:27-19:11 UTC |
+| 2026-12-01 | `scripts/test_all.sh` (phase 2) | seed-4 a2, a1a2 on the test probes, kev.benchmark --allow-test on both suites, accuracy.py, tables.sh test | 7,944 s | | results/e2s4, results/seeds, results/accuracy | 02:23-04:35 UTC |

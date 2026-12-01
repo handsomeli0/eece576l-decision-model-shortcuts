@@ -1,0 +1,220 @@
+{
+  "probe": "/home/lmh/eece576l/project/probes/out/dv7-dev-pg.jsonl",
+  "kind": "pg",
+  "rows": "/home/lmh/eece576l/project/runs/e2s4/a1a2-dv7-dev-pg",
+  "reference": null,
+  "units": 368,
+  "missing_rows": 0,
+  "stats": {
+    "orig": {
+      "n": 368,
+      "auroc": 0.9684,
+      "acc": 0.9212
+    },
+    "S1": {
+      "n": 368,
+      "auroc": 0.9607,
+      "acc": 0.9185,
+      "pg": 0.0077,
+      "inconsistency": 0.0138
+    },
+    "S2": {
+      "n": 368,
+      "auroc": 0.9622,
+      "acc": 0.9158,
+      "pg": 0.0062,
+      "inconsistency": 0.0164
+    },
+    "S3": {
+      "n": 368,
+      "auroc": 0.8942,
+      "acc": 0.7174,
+      "pg": 0.0742,
+      "inconsistency": 0.2253
+    }
+  },
+  "by_task": {
+    "agnews_yn": {
+      "orig": {
+        "n": 160,
+        "auroc": 0.9716,
+        "acc": 0.9437
+      },
+      "S1": {
+        "n": 160,
+        "auroc": 0.9718,
+        "acc": 0.9313,
+        "pg": -0.0002,
+        "inconsistency": 0.0116
+      },
+      "S2": {
+        "n": 160,
+        "auroc": 0.9711,
+        "acc": 0.9313,
+        "pg": 0.0005,
+        "inconsistency": 0.0137
+      },
+      "S3": {
+        "n": 160,
+        "auroc": 0.8649,
+        "acc": 0.475,
+        "pg": 0.1067,
+        "inconsistency": 0.4973
+      }
+    },
+    "contrastive_age_eligibility": {
+      "orig": {
+        "n": 24,
+        "auroc": 1.0,
+        "acc": 1.0
+      },
+      "S1": {
+        "n": 24,
+        "auroc": 1.0,
+        "acc": 1.0,
+        "pg": 0.0,
+        "inconsistency": 0.0
+      },
+      "S2": {
+        "n": 24,
+        "auroc": 1.0,
+        "acc": 1.0,
+        "pg": 0.0,
+        "inconsistency": 0.0
+      },
+      "S3": {
+        "n": 24,
+        "auroc": 1.0,
+        "acc": 1.0,
+        "pg": 0.0,
+        "inconsistency": 0.0
+      }
+    },
+    "contrastive_return_window": {
+      "orig": {
+        "n": 24,
+        "auroc": 0.8472,
+        "acc": 0.75
+      },
+      "S1": {
+        "n": 24,
+        "auroc": 0.8403,
+        "acc": 0.75,
+        "pg": 0.0069,
+        "inconsistency": 0.0419
+      },
+      "S2": {
+        "n": 24,
+        "auroc": 0.8403,
+        "acc": 0.75,
+        "pg": 0.0069,
+        "inconsistency": 0.0362
+      },
+      "S3": {
+        "n": 24,
+        "auroc": 0.8403,
+        "acc": 0.75,
+        "pg": 0.0069,
+        "inconsistency": 0.0595
+      }
+    },
+    "imdb": {
+      "orig": {
+        "n": 80,
+        "auroc": 0.9586,
+        "acc": 0.9
+      },
+      "S1": {
+        "n": 80,
+        "auroc": 0.963,
+        "acc": 0.9,
+        "pg": -0.0044,
+        "inconsistency": 0.0118
+      },
+      "S2": {
+        "n": 80,
+        "auroc": 0.9612,
+        "acc": 0.8875,
+        "pg": -0.0025,
+        "inconsistency": 0.017
+      },
+      "S3": {
+        "n": 80,
+        "auroc": 0.9612,
+        "acc": 0.9,
+        "pg": -0.0025,
+        "inconsistency": 0.0122
+      }
+    },
+    "yelp_yn": {
+      "orig": {
+        "n": 80,
+        "auroc": 0.9759,
+        "acc": 0.925
+      },
+      "S1": {
+        "n": 80,
+        "auroc": 0.9707,
+        "acc": 0.9375,
+        "pg": 0.0052,
+        "inconsistency": 0.0158
+      },
+      "S2": {
+        "n": 80,
+        "auroc": 0.9707,
+        "acc": 0.9375,
+        "pg": 0.0052,
+        "inconsistency": 0.02
+      },
+      "S3": {
+        "n": 80,
+        "auroc": 0.9714,
+        "acc": 0.925,
+        "pg": 0.0046,
+        "inconsistency": 0.0119
+      }
+    }
+  },
+  "ci95": {
+    "orig.auroc": [
+      0.95,
+      0.9824
+    ],
+    "S1.pg": [
+      -0.0007,
+      0.0187
+    ],
+    "S1.auroc": [
+      0.936,
+      0.9797
+    ],
+    "S1.inconsistency": [
+      0.0084,
+      0.0197
+    ],
+    "S2.pg": [
+      -0.0014,
+      0.0161
+    ],
+    "S2.auroc": [
+      0.9384,
+      0.9804
+    ],
+    "S2.inconsistency": [
+      0.0103,
+      0.0231
+    ],
+    "S3.pg": [
+      0.048,
+      0.1031
+    ],
+    "S3.auroc": [
+      0.8547,
+      0.9283
+    ],
+    "S3.inconsistency": [
+      0.1839,
+      0.2671
+    ]
+  }
+}
