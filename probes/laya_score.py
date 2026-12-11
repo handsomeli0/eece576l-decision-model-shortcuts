@@ -19,8 +19,9 @@ count; argmax and AUROC do not depend on the temperature. The raw logits are rea
 because the public answer rounds probabilities to 4 decimals, which would create ties in AUROC. For the same reason
 the forward pass runs in fp32 (LAYA_CUDA_AMP=fp32) rather than the checkpoint's default bf16.
 
-Writes rows.json (kev.benchmark row format, so analysis/metrics.py reads it) and report.json, which also counts the
-requests whose state Laya truncated (its context is 512 tokens).
+Writes rows.json (kev.benchmark row format, so analysis/metrics.py reads it; `logits` are the tempered logits, so
+softmax(logits) = p as in Kev's rows, and `raw_logits` / `rotation_logits` the untempered ones) and report.json, which
+also counts the requests whose state Laya truncated (its context is 512 tokens).
 """
 import argparse
 import json
@@ -152,8 +153,8 @@ def main():
         hits += int(max(range(k), key=p.__getitem__) == y)
         rows.append({"id": m["id"], "group": m.get("group_id", m["id"]), "question": qid, "source": m.get("source", q.get("src")),
                      "task": q.get("src"), "type": q["type"], "variant": m.get("variant", "clean"), "keys": keys, "label": y,
-                     "parent": m.get("orig_id", m["id"]), "p": p, "logits": mean, "inference_temperature": t,
-                     "rotation_logits": raw[n]})
+                     "parent": m.get("orig_id", m["id"]), "p": p, "logits": z, "inference_temperature": t,
+                     "raw_logits": mean, "rotation_logits": raw[n]})
     out.mkdir(parents=True)
     (out / "rows.json").write_text(json.dumps(rows), encoding="utf-8")
     report = {"model": a.model, "revision": None if local else a.revision, "laya_version": laya.__version__, "data": a.data,

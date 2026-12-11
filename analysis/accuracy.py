@@ -11,6 +11,11 @@ micro, 2,000 resamples; a record's sibling questions move together), against the
     baseline                                 vs v7base        (replication check)
 Dev mode has no v7base or seed-2 baseline run in runs/train; pass them with --extra name=dir (a kev.benchmark output
 directory without its -decision / -transfer suffix). Writes results/accuracy/table-<split>.{md,json}. Needs Kev (numpy).
+
+    python analysis/accuracy.py --laya --split test    # Laya: runs/laya-test/ (probes/laya_benchmark.py writes them)
+Same table for the Laya models, apart from Kev's: the fine-tuned variants against the Laya baseline (fine-tuned on the
+unmodified training file), and that baseline against the released Laya checkpoint (`laya`). Writes
+results/laya-e2/accuracy-<split>.{md,json}.
 """
 import argparse
 import json
@@ -24,23 +29,27 @@ sys.path.insert(0, os.environ.get("KEV") or str(ROOT / "third_party" / "kev"))
 from kev.metrics import paired_bootstrap   # noqa: E402
 
 SUITES = {"decision": "decision-v7", "transfer": "transfer-v4"}
-ORDER = ["v7base", "baseline", "a1", "a2", "a1a2", "c1"] + [f"{m}-s{s}" for s in (3, 4, 5) for m in ("baseline", "a1", "a2", "a1a2", "c1")]
+ORDER = ["v7base", "laya", "baseline", "a1", "a2", "a1a2", "c1"] + [f"{m}-s{s}" for s in (3, 4, 5) for m in ("baseline", "a1", "a2", "a1a2", "c1")]
 METRICS = [("acc", "acc", "{:.4f}"), ("nll", "NLL", "{:.4f}"), ("ece", "ECE", "{:.4f}"), ("brier", "Brier", "{:.4f}")]
+RELEASED = "v7base"   # the released checkpoint the baseline is checked against ("laya" with --laya)
 
 
 def reference(name):
     if name == "baseline":
-        return "v7base"
-    if name == "v7base" or re.fullmatch(r"baseline-s\d+", name):
+        return RELEASED
+    if name == RELEASED or re.fullmatch(r"baseline-s\d+", name):
         return None
     m = re.search(r"-s(\d+)$", name)
     return f"baseline-s{m.group(1)}" if m else "baseline"
 
 
-def runs(split, extra):
+def runs(split, extra, laya=False):
     """{model name: directory prefix}; a model's suite runs are <prefix>-decision and <prefix>-transfer."""
     found = {}
-    if split == "test":
+    if laya:
+        for d in sorted((ROOT / "runs" / f"laya-{split}").glob("*-decision")):
+            found[d.name[: -len("-decision")]] = d.parent / d.name[: -len("-decision")]
+    elif split == "test":
         for d in sorted((ROOT / "runs" / "test").glob("*-decision")):
             found[d.name[: -len("-decision")]] = d.parent / d.name[: -len("-decision")]
     else:
@@ -69,8 +78,12 @@ def main():
     ap.add_argument("--split", default="test", choices=["dev", "test"])
     ap.add_argument("--extra", action="append", default=[], help="name=directory prefix, e.g. baseline=$KEV/runs/repl-v7base-dev")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--laya", action="store_true", help="the Laya models (runs/laya-<split>/), apart from Kev's")
     a = ap.parse_args()
-    found = runs(a.split, a.extra)
+    if a.laya:
+        global RELEASED
+        RELEASED = "laya"
+    found = runs(a.split, a.extra, a.laya)
     names = [n for n in ORDER if n in found] + sorted(n for n in found if n not in ORDER)
     lines, values = [], {}
     for short, suite in SUITES.items():
@@ -79,7 +92,8 @@ def main():
         if not data:
             continue
         head = ["model"] + [label for _, label, _ in METRICS] + ["reference", "Δacc [95% CI]", "ΔNLL [95% CI]"]
-        lines += [f"\n### {suite} {a.split}: Kev benchmark metrics (clean questions of knowable records)\n",
+        who = "Laya models, Kev's metrics" if a.laya else "Kev benchmark metrics"
+        lines += [f"\n### {suite} {a.split}: {who} (clean questions of knowable records)\n",
                   "| " + " | ".join(head) + " |", "|---" * len(head) + "|"]
         for n, d in data.items():
             clean = d["report"]["clean"]
@@ -103,8 +117,11 @@ def main():
         raise SystemExit(f"no benchmark reports found for split {a.split}")
     lines.append("\nΔ = model minus reference (paired cluster bootstrap, micro). Lower NLL is better; seed-3 models "
                  "are compared with the seed-3 baseline.")
+    if a.laya:
+        lines[-1] = ("\nΔ = model minus reference (paired cluster bootstrap, micro). Lower NLL is better. The variants are "
+                     "compared with the Laya baseline, and the baseline with the released checkpoint (laya).")
     text = "\n".join(lines).strip() + "\n"
-    out = ROOT / "results" / "accuracy" / f"table-{a.split}.md"
+    out = ROOT / "results" / ("laya-e2" if a.laya else "accuracy") / (f"accuracy-{a.split}.md" if a.laya else f"table-{a.split}.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
     out.with_suffix(".json").write_text(json.dumps({"split": a.split, "values": values}, indent=1), encoding="utf-8")

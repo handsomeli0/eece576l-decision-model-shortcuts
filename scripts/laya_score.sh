@@ -17,6 +17,7 @@ name=$1; model=$2; exp=$3; split=${4:-dev}
 [ -e "$model" ] && model=$(realpath "$model")
 [ "$split" = dev ] || [ "$split" = test ] || { echo "split is dev or test" >&2; exit 1; }
 mkdir -p "$PROJ/runs/$exp" "$PROJ/results/$exp"
+pids=()   # the bootstrap (CPU) of one probe file runs while the GPU scores the next one
 for tag in dv7-$split tv4-$split; do
   for probe in fr pg; do
     data="$PROJ/probes/out/$tag-$probe.jsonl"; rows="$PROJ/runs/$exp/$name-$tag-$probe"; res="$PROJ/results/$exp/$name-$tag-$probe"
@@ -26,6 +27,9 @@ for tag in dv7-$split tv4-$split; do
       python "$PROJ/probes/laya_score.py" --model "$model" --data "$data" --out "$rows"
       echo "$name $tag $probe $(( $(date +%s) - start )) s" >> "$PROJ/runs/$exp/timing.log"
     fi
-    python "$PROJ/analysis/metrics.py" --probe "$data" --rows "$rows" --out "$res.json" | tee "$res.txt"
+    python "$PROJ/analysis/metrics.py" --probe "$data" --rows "$rows" --out "$res.json" > "$res.txt" &
+    pids+=($!)
   done
 done
+for pid in "${pids[@]}"; do wait "$pid"; done
+for tag in dv7-$split tv4-$split; do for probe in fr pg; do cat "$PROJ/results/$exp/$name-$tag-$probe.txt"; done; done
