@@ -1,0 +1,192 @@
+{
+  "probe": "/home/lmh/eece576l/project/probes/out/tv4-dev-pg.jsonl",
+  "kind": "pg",
+  "rows": "/home/lmh/eece576l/project/runs/laya/laya-tv4-dev-pg",
+  "reference": null,
+  "units": 280,
+  "missing_rows": 0,
+  "stats": {
+    "orig": {
+      "n": 280,
+      "auroc": 0.8551,
+      "acc": 0.7786
+    },
+    "S1": {
+      "n": 280,
+      "auroc": 0.1957,
+      "acc": 0.325,
+      "pg": 0.6594,
+      "inconsistency": 0.5043
+    },
+    "S2": {
+      "n": 280,
+      "auroc": 0.2065,
+      "acc": 0.3179,
+      "pg": 0.6486,
+      "inconsistency": 0.5161
+    },
+    "S3": {
+      "n": 280,
+      "auroc": 0.4429,
+      "acc": 0.4107,
+      "pg": 0.4122,
+      "inconsistency": 0.3868
+    }
+  },
+  "by_task": {
+    "contrastive_authorization": {
+      "orig": {
+        "n": 40,
+        "auroc": 0.99,
+        "acc": 0.675
+      },
+      "S1": {
+        "n": 40,
+        "auroc": 0.0725,
+        "acc": 0.475,
+        "pg": 0.9175,
+        "inconsistency": 0.483
+      },
+      "S2": {
+        "n": 40,
+        "auroc": 0.0175,
+        "acc": 0.475,
+        "pg": 0.9725,
+        "inconsistency": 0.5739
+      },
+      "S3": {
+        "n": 40,
+        "auroc": 0.9925,
+        "acc": 0.5,
+        "pg": -0.0025,
+        "inconsistency": 0.1699
+      }
+    },
+    "paws": {
+      "orig": {
+        "n": 80,
+        "auroc": 0.906,
+        "acc": 0.8125
+      },
+      "S1": {
+        "n": 80,
+        "auroc": 0.1898,
+        "acc": 0.4375,
+        "pg": 0.7162,
+        "inconsistency": 0.4422
+      },
+      "S2": {
+        "n": 80,
+        "auroc": 0.193,
+        "acc": 0.4375,
+        "pg": 0.713,
+        "inconsistency": 0.4352
+      },
+      "S3": {
+        "n": 80,
+        "auroc": 0.8375,
+        "acc": 0.7125,
+        "pg": 0.0686,
+        "inconsistency": 0.2017
+      }
+    },
+    "qnli": {
+      "orig": {
+        "n": 80,
+        "auroc": 0.8762,
+        "acc": 0.825
+      },
+      "S1": {
+        "n": 80,
+        "auroc": 0.1245,
+        "acc": 0.175,
+        "pg": 0.7517,
+        "inconsistency": 0.5904
+      },
+      "S2": {
+        "n": 80,
+        "auroc": 0.1194,
+        "acc": 0.1625,
+        "pg": 0.7568,
+        "inconsistency": 0.5862
+      },
+      "S3": {
+        "n": 80,
+        "auroc": 0.1307,
+        "acc": 0.1875,
+        "pg": 0.7454,
+        "inconsistency": 0.5839
+      }
+    },
+    "tweet_offensive": {
+      "orig": {
+        "n": 80,
+        "auroc": 0.9245,
+        "acc": 0.75
+      },
+      "S1": {
+        "n": 80,
+        "auroc": 0.084,
+        "acc": 0.2875,
+        "pg": 0.8405,
+        "inconsistency": 0.4909
+      },
+      "S2": {
+        "n": 80,
+        "auroc": 0.0833,
+        "acc": 0.275,
+        "pg": 0.8412,
+        "inconsistency": 0.498
+      },
+      "S3": {
+        "n": 80,
+        "auroc": 0.0912,
+        "acc": 0.2875,
+        "pg": 0.8333,
+        "inconsistency": 0.4834
+      }
+    }
+  },
+  "ci95": {
+    "orig.auroc": [
+      0.8114,
+      0.8974
+    ],
+    "S1.pg": [
+      0.5699,
+      0.7469
+    ],
+    "S1.auroc": [
+      0.1482,
+      0.2432
+    ],
+    "S1.inconsistency": [
+      0.4759,
+      0.5347
+    ],
+    "S2.pg": [
+      0.5598,
+      0.7358
+    ],
+    "S2.auroc": [
+      0.1604,
+      0.2529
+    ],
+    "S2.inconsistency": [
+      0.4869,
+      0.5465
+    ],
+    "S3.pg": [
+      0.3208,
+      0.5054
+    ],
+    "S3.auroc": [
+      0.3726,
+      0.5119
+    ],
+    "S3.inconsistency": [
+      0.3533,
+      0.4217
+    ]
+  }
+}
