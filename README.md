@@ -52,9 +52,12 @@ analysis/metrics.py    FR, ΔFR, balanced accuracy, AUC, AUROC, PG, inconsistenc
 analysis/table.py      Tables 1 and 2 (Markdown plus a JSON of every value)
 analysis/seeds.py      every variant minus its same-seed baseline, per seed and averaged (seed 2 plus every runs/e2sN)
 analysis/figures.py    presentation figures from those JSON files
-analysis/accuracy.py   Kev benchmark accuracy, NLL, ECE, Brier per model, and each variant minus its baseline
+analysis/accuracy.py   Kev benchmark accuracy, NLL, ECE, Brier per model, and each variant minus its baseline (--laya: Laya)
+probes/laya_score.py   Laya on the probe files (both option orders), kev.benchmark-format rows
+probes/laya_benchmark.py  Laya on a Kev suite's test partition: accuracy, NLL, ECE, Brier with Kev's metrics
 scripts/               env.sh (paths and the training recipe), prepare.sh, check_kev.sh, check_data_path.sh,
-                       e1.sh, train.sh, score.sh, seed.sh, test_all.sh, export_train.py
+                       e1.sh, train.sh, score.sh, seed.sh, test_all.sh, export_train.py,
+                       laya_e1.sh, laya_train.sh / laya_train.py, laya_score.sh, laya_cost.sh (Laya, below)
 third_party/kev        Kev at the pinned commit (git submodule)
 runs.md                log of every GPU run
 ```
@@ -85,3 +88,33 @@ on an 8 GB GPU; it skips finished steps, so it can be restarted). It ends with `
 `scripts/tables.sh test`.
 Figures: `python analysis/figures.py --table results/e2/table-dev-vs-baseline.json` (needs matplotlib).
 Everything is deterministic for a given seed (default 2, the seed of Kev's stage-1 run).
+
+## Laya
+
+The same experiments on [Laya](https://github.com/NandhaKishorM/laya) (ModernBERT-large encoder, 421M parameters,
+trained with RLCD, REINFORCE against a proper scoring rule), the encoder model Sun et al. tested. Same probe files,
+same training files, same metrics; the results stay apart from Kev's, under `results/laya/` (E1) and
+`results/laya-e2/` (E2 and the cost check). A summary is in `results/laya/README.md`.
+
+- Checkpoint: the English encoder `convaiinnovations/laya` at revision `ed6524f5`, loaded with `laya.load` (not
+  `laya.Router`, which may send a request to another checkpoint). Scored in fp32; every probe question under both
+  option orders, the raw option logits averaged, as for Kev (`--rotations 2`) and Qwen.
+- Laya renders a noul question's options as `false: ...` / `true: ...` (Kev: `no: ...` / `yes: ...`).
+- E2 fine-tunes the released checkpoint on each training file (baseline = the unmodified file) with Laya's own recipe
+  (`laya.train.finetune`), 2 epochs (Kev's stage-1 count; Laya's default is 4), seed 2, and AdamW in 8 bits, so the
+  full fine-tune fits an 8 GB card. One seed only.
+- Laya cannot tell banking77's 77 options apart within its 192-token question budget: fine-tuning drops those 1,000
+  training questions (`options_collapsed`), and the cost check keeps them in and reports them.
+
+Laya needs its own environment (it needs a newer `transformers` than Kev pins):
+
+```bash
+uv venv ~/eece576l/laya-env --python 3.12 && source ~/eece576l/laya-env/bin/activate
+uv pip install torch==2.8.0 laya==0.6.0 bitsandbytes
+scripts/laya_e1.sh dev                                  # E1 on Laya, about 18 min on an RTX 4060
+scripts/laya_train.sh a1                                # E2: none (baseline), a1, a2, a1a2, c1; 24-34 min each
+scripts/laya_score.sh a1 runs/laya-train/a1-s2 laya-e2 test
+python analysis/table.py --exp laya-e2 --split test --reference baseline
+scripts/laya_cost.sh a1 runs/laya-train/a1-s2           # accuracy, NLL, ECE, Brier on both test partitions
+KEV=~/eece576l/kev python analysis/accuracy.py --laya --split test
+```
