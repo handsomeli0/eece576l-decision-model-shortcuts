@@ -6,5 +6,5 @@ set -euo pipefail
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 split=${1:-dev}
 "$PROJ/scripts/laya_score.sh" laya convaiinnovations/laya laya "$split"
-source "${LAYA_VENV:-$HOME/eece576l/laya-env}/bin/activate"
+source "${LAYA_VENV:-$HOME/laya-env}/bin/activate"
 python "$PROJ/analysis/table.py" --exp laya --split "$split"

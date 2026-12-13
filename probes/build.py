@@ -1,7 +1,7 @@
 """Build the two probe sets from a frozen Kev suite split.
 
-    python probes/build.py --suite ~/eece576l/kev/evals/v7/decision-v7 --split development --tag dv7-dev --out probes/out
-    python probes/build.py --suite ~/eece576l/kev/evals/v4/transfer-v4 --split test        --tag tv4-test --out probes/out
+    python probes/build.py --suite $KEV/evals/v7/decision-v7 --split development --tag dv7-dev --out probes/out
+    python probes/build.py --suite $KEV/evals/v4/transfer-v4 --split test        --tag tv4-test --out probes/out
 
 Writes <tag>-fr.jsonl (name swap), <tag>-pg.jsonl (negated wording) and <tag>-manifest.json. Every record holds one
 question and carries _meta.probe/orig_id/qid/... so analysis/metrics.py can pair the arms. Score them with
@@ -66,7 +66,7 @@ def pg_records(record, qid, q):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", required=True, help="Kev suite directory, e.g. ~/eece576l/kev/evals/v7/decision-v7")
+    ap.add_argument("--suite", required=True, help="Kev suite directory, e.g. $KEV/evals/v7/decision-v7")
     ap.add_argument("--split", choices=["development", "test"], required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out", default="probes/out")

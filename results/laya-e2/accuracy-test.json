@@ -8,7 +8,7 @@
     "ece": 0.1515401118150781,
     "brier": 0.5223873800137689,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/laya-decision"
+    "dir": "runs/laya-test/laya-decision"
    },
    "baseline": {
     "acc": 0.8125,
@@ -16,7 +16,7 @@
     "ece": 0.03653424643581202,
     "brier": 0.25727712605261843,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-decision",
+    "dir": "runs/laya-test/baseline-decision",
     "reference": "laya",
     "delta_acc": {
      "value": 0.1542,
@@ -46,7 +46,7 @@
     "ece": 0.05867064641624367,
     "brier": 0.2718908704117917,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-decision",
+    "dir": "runs/laya-test/a1-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0033,
@@ -76,7 +76,7 @@
     "ece": 0.032708587553059325,
     "brier": 0.26485320814437335,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-decision",
+    "dir": "runs/laya-test/a2-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0017,
@@ -106,7 +106,7 @@
     "ece": 0.04927901904153616,
     "brier": 0.2777631748562574,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-decision",
+    "dir": "runs/laya-test/a1a2-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": -0.0008,
@@ -136,7 +136,7 @@
     "ece": 0.05914079569548028,
     "brier": 0.2850901123980938,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-decision",
+    "dir": "runs/laya-test/c1-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": -0.0108,
@@ -166,7 +166,7 @@
     "ece": 0.05307188728805707,
     "brier": 0.27171656557707363,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s3-decision"
+    "dir": "runs/laya-test/baseline-s3-decision"
    },
    "a1-s3": {
     "acc": 0.8058333333333333,
@@ -174,7 +174,7 @@
     "ece": 0.05624945200615686,
     "brier": 0.2772226525077842,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s3-decision",
+    "dir": "runs/laya-test/a1-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0042,
@@ -204,7 +204,7 @@
     "ece": 0.0497456619125695,
     "brier": 0.27114467746119675,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s3-decision",
+    "dir": "runs/laya-test/a2-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0008,
@@ -234,7 +234,7 @@
     "ece": 0.047008004115721716,
     "brier": 0.2718618041899392,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s3-decision",
+    "dir": "runs/laya-test/a1a2-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0008,
@@ -264,7 +264,7 @@
     "ece": 0.05735821587852664,
     "brier": 0.2853829987425733,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s3-decision",
+    "dir": "runs/laya-test/c1-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.01,
@@ -294,7 +294,7 @@
     "ece": 0.04587126215269881,
     "brier": 0.26051575573182423,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s4-decision"
+    "dir": "runs/laya-test/baseline-s4-decision"
    },
    "a1-s4": {
     "acc": 0.8116666666666666,
@@ -302,7 +302,7 @@
     "ece": 0.055842588899083466,
     "brier": 0.26906579651780904,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s4-decision",
+    "dir": "runs/laya-test/a1-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.0025,
@@ -332,7 +332,7 @@
     "ece": 0.04179527705607363,
     "brier": 0.2670327265471942,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s4-decision",
+    "dir": "runs/laya-test/a2-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0042,
@@ -362,7 +362,7 @@
     "ece": 0.041694833036069814,
     "brier": 0.2713391203776223,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s4-decision",
+    "dir": "runs/laya-test/a1a2-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.0083,
@@ -392,7 +392,7 @@
     "ece": 0.045491230452792936,
     "brier": 0.27134992832461613,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s4-decision",
+    "dir": "runs/laya-test/c1-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0025,
@@ -424,7 +424,7 @@
     "ece": 0.08406273158558418,
     "brier": 0.44911533959608396,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/laya-transfer"
+    "dir": "runs/laya-test/laya-transfer"
    },
    "baseline": {
     "acc": 0.6875,
@@ -432,7 +432,7 @@
     "ece": 0.09332349933242137,
     "brier": 0.424524318036219,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-transfer",
+    "dir": "runs/laya-test/baseline-transfer",
     "reference": "laya",
     "delta_acc": {
      "value": 0.032,
@@ -462,7 +462,7 @@
     "ece": 0.11359156261117226,
     "brier": 0.4220226319297168,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-transfer",
+    "dir": "runs/laya-test/a1-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": -0.0213,
@@ -492,7 +492,7 @@
     "ece": 0.09446968672851044,
     "brier": 0.45499099224857364,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-transfer",
+    "dir": "runs/laya-test/a2-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": -0.0305,
@@ -522,7 +522,7 @@
     "ece": 0.14398999231829307,
     "brier": 0.4735790788557491,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-transfer",
+    "dir": "runs/laya-test/a1a2-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": -0.0015,
@@ -552,7 +552,7 @@
     "ece": 0.09959179227663159,
     "brier": 0.42718528678692214,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-transfer",
+    "dir": "runs/laya-test/c1-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0046,
@@ -582,7 +582,7 @@
     "ece": 0.09459629084122477,
     "brier": 0.4225338693760959,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s3-transfer"
+    "dir": "runs/laya-test/baseline-s3-transfer"
    },
    "a1-s3": {
     "acc": 0.6737804878048781,
@@ -590,7 +590,7 @@
     "ece": 0.09653242278787239,
     "brier": 0.444275207072858,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s3-transfer",
+    "dir": "runs/laya-test/a1-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0061,
@@ -620,7 +620,7 @@
     "ece": 0.13022741694809925,
     "brier": 0.45067281493723654,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s3-transfer",
+    "dir": "runs/laya-test/a2-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0046,
@@ -650,7 +650,7 @@
     "ece": 0.11360405296125897,
     "brier": 0.4232359368750172,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s3-transfer",
+    "dir": "runs/laya-test/a1a2-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0183,
@@ -680,7 +680,7 @@
     "ece": 0.12041192537230772,
     "brier": 0.4209298473863451,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s3-transfer",
+    "dir": "runs/laya-test/c1-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0183,
@@ -710,7 +710,7 @@
     "ece": 0.12326696034110071,
     "brier": 0.4462918829316546,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s4-transfer"
+    "dir": "runs/laya-test/baseline-s4-transfer"
    },
    "a1-s4": {
     "acc": 0.6661585365853658,
@@ -718,7 +718,7 @@
     "ece": 0.107472284703602,
     "brier": 0.43938832577343234,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s4-transfer",
+    "dir": "runs/laya-test/a1-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.003,
@@ -748,7 +748,7 @@
     "ece": 0.08058285951799474,
     "brier": 0.42347633145013747,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s4-transfer",
+    "dir": "runs/laya-test/a2-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.0046,
@@ -778,7 +778,7 @@
     "ece": 0.14150603271213436,
     "brier": 0.4637962419514369,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s4-transfer",
+    "dir": "runs/laya-test/a1a2-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.0,
@@ -808,7 +808,7 @@
     "ece": 0.12229648637176356,
     "brier": 0.45564176264312345,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s4-transfer",
+    "dir": "runs/laya-test/c1-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.003,

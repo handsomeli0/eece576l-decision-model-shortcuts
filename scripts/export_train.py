@@ -1,7 +1,7 @@
 """Write a frozen suite's training partition to JSONL (checksum-verified by kev.suite.load_split), the input to
 augment/make.py. Run inside Kev's environment:
 
-    python scripts/export_train.py --suite ~/eece576l/kev/evals/v7/decision-v7 --out data/decision-v7-train.jsonl
+    python scripts/export_train.py --suite $KEV/evals/v7/decision-v7 --out data/decision-v7-train.jsonl
 """
 import argparse
 import collections

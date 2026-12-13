@@ -70,7 +70,11 @@ def load(prefix, suite):
         return None
     report = json.loads((d / "report.json").read_text(encoding="utf-8"))
     rows = json.loads((d / "rows.json").read_text(encoding="utf-8")) if (d / "rows.json").exists() else None
-    return {"report": report, "rows": rows, "dir": str(d)}
+    try:
+        where = d.resolve().relative_to(ROOT).as_posix()   # results carry no machine-specific directories
+    except ValueError:
+        where = str(d)
+    return {"report": report, "rows": rows, "dir": where}
 
 
 def main():

@@ -8,7 +8,7 @@
     "ece": 0.09643638760423169,
     "brier": 0.25802666435775534,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/v7base-decision"
+    "dir": "runs/test/v7base-decision"
    },
    "baseline": {
     "acc": 0.8275,
@@ -16,7 +16,7 @@
     "ece": 0.09028532982906605,
     "brier": 0.25936322448553234,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-decision",
+    "dir": "runs/test/baseline-decision",
     "reference": "v7base",
     "delta_acc": {
      "value": 0.0008,
@@ -46,7 +46,7 @@
     "ece": 0.09096539851555599,
     "brier": 0.25415562349913395,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-decision",
+    "dir": "runs/test/a1-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0025,
@@ -76,7 +76,7 @@
     "ece": 0.09771135669583621,
     "brier": 0.25898148874772126,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-decision",
+    "dir": "runs/test/a2-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0058,
@@ -106,7 +106,7 @@
     "ece": 0.10022952490246276,
     "brier": 0.2625773143296513,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-decision",
+    "dir": "runs/test/a1a2-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0092,
@@ -136,7 +136,7 @@
     "ece": 0.08801573900308828,
     "brier": 0.24767034590218895,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-decision",
+    "dir": "runs/test/c1-decision",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0167,
@@ -166,7 +166,7 @@
     "ece": 0.09583926616329365,
     "brier": 0.2660831650244086,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s3-decision"
+    "dir": "runs/test/baseline-s3-decision"
    },
    "a1-s3": {
     "acc": 0.825,
@@ -174,7 +174,7 @@
     "ece": 0.08729891150275014,
     "brier": 0.25899147910254217,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-s3-decision",
+    "dir": "runs/test/a1-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0067,
@@ -204,7 +204,7 @@
     "ece": 0.10566020853093434,
     "brier": 0.26912163753401497,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-s3-decision",
+    "dir": "runs/test/a2-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0125,
@@ -234,7 +234,7 @@
     "ece": 0.10838968792807552,
     "brier": 0.2774830752761465,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s3-decision",
+    "dir": "runs/test/a1a2-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0083,
@@ -264,7 +264,7 @@
     "ece": 0.11402347694402748,
     "brier": 0.27645038902522356,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-s3-decision",
+    "dir": "runs/test/c1-s3-decision",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": 0.0058,
@@ -294,7 +294,7 @@
     "ece": 0.08026825821515239,
     "brier": 0.2465194786246105,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s4-decision"
+    "dir": "runs/test/baseline-s4-decision"
    },
    "a1-s4": {
     "acc": 0.8391666666666666,
@@ -302,7 +302,7 @@
     "ece": 0.07601722962691178,
     "brier": 0.2419062917007759,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-s4-decision",
+    "dir": "runs/test/a1-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": 0.0042,
@@ -332,7 +332,7 @@
     "ece": 0.10618411109136802,
     "brier": 0.2664721465180792,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-s4-decision",
+    "dir": "runs/test/a2-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.005,
@@ -362,7 +362,7 @@
     "ece": 0.10745874910056918,
     "brier": 0.2599894844859954,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s4-decision",
+    "dir": "runs/test/a1a2-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0075,
@@ -392,7 +392,7 @@
     "ece": 0.1046268485788786,
     "brier": 0.2633853252087081,
     "n": 1200,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-s4-decision",
+    "dir": "runs/test/c1-s4-decision",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.005,
@@ -424,7 +424,7 @@
     "ece": 0.16255215308385945,
     "brier": 0.47257592975448515,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/v7base-transfer"
+    "dir": "runs/test/v7base-transfer"
    },
    "baseline": {
     "acc": 0.6463414634146342,
@@ -432,7 +432,7 @@
     "ece": 0.15084054293053387,
     "brier": 0.4686657131907798,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-transfer",
+    "dir": "runs/test/baseline-transfer",
     "reference": "v7base",
     "delta_acc": {
      "value": -0.0229,
@@ -462,7 +462,7 @@
     "ece": 0.15886184987439486,
     "brier": 0.49630285723575457,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-transfer",
+    "dir": "runs/test/a1-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0,
@@ -492,7 +492,7 @@
     "ece": 0.14929220781512098,
     "brier": 0.4896091051974353,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-transfer",
+    "dir": "runs/test/a2-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0061,
@@ -522,7 +522,7 @@
     "ece": 0.1408721416066767,
     "brier": 0.464297984522303,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-transfer",
+    "dir": "runs/test/a1a2-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0076,
@@ -552,7 +552,7 @@
     "ece": 0.17223200152722923,
     "brier": 0.49457507699821673,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-transfer",
+    "dir": "runs/test/c1-transfer",
     "reference": "baseline",
     "delta_acc": {
      "value": 0.0152,
@@ -582,7 +582,7 @@
     "ece": 0.12766110042072365,
     "brier": 0.4514592327967282,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s3-transfer"
+    "dir": "runs/test/baseline-s3-transfer"
    },
    "a1-s3": {
     "acc": 0.6692073170731707,
@@ -590,7 +590,7 @@
     "ece": 0.1241671973734436,
     "brier": 0.4523470122117616,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-s3-transfer",
+    "dir": "runs/test/a1-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0198,
@@ -620,7 +620,7 @@
     "ece": 0.1643282438562563,
     "brier": 0.4822009364044987,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-s3-transfer",
+    "dir": "runs/test/a2-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0152,
@@ -650,7 +650,7 @@
     "ece": 0.1383042476051647,
     "brier": 0.460577685020783,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s3-transfer",
+    "dir": "runs/test/a1a2-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0229,
@@ -680,7 +680,7 @@
     "ece": 0.1803904943601786,
     "brier": 0.4995983347490059,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-s3-transfer",
+    "dir": "runs/test/c1-s3-transfer",
     "reference": "baseline-s3",
     "delta_acc": {
      "value": -0.0274,
@@ -710,7 +710,7 @@
     "ece": 0.1260303025753647,
     "brier": 0.435512531793203,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/baseline-s4-transfer"
+    "dir": "runs/test/baseline-s4-transfer"
    },
    "a1-s4": {
     "acc": 0.6844512195121951,
@@ -718,7 +718,7 @@
     "ece": 0.1368258540362795,
     "brier": 0.44367307222225855,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1-s4-transfer",
+    "dir": "runs/test/a1-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0015,
@@ -748,7 +748,7 @@
     "ece": 0.22605183619997493,
     "brier": 0.5634049952453076,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a2-s4-transfer",
+    "dir": "runs/test/a2-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0793,
@@ -778,7 +778,7 @@
     "ece": 0.18556311311132445,
     "brier": 0.5055256535460536,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/a1a2-s4-transfer",
+    "dir": "runs/test/a1a2-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0823,
@@ -808,7 +808,7 @@
     "ece": 0.20403741811005274,
     "brier": 0.5192415487588298,
     "n": 656,
-    "dir": "/home/lmh/eece576l/project/runs/test/c1-s4-transfer",
+    "dir": "runs/test/c1-s4-transfer",
     "reference": "baseline-s4",
     "delta_acc": {
      "value": -0.0412,

@@ -1,7 +1,7 @@
 # Shared settings. Every run script sources this:  source scripts/env.sh
 # KEV is the Kev checkout with its .venv (its commit must match third_party/kev, see scripts/check_kev.sh).
 export PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-export KEV="${KEV:-$HOME/eece576l/kev}"
+export KEV="${KEV:-$HOME/kev}"
 [ -f "$KEV/.venv/bin/activate" ] || { echo "no Kev venv at $KEV/.venv (set KEV=...)" >&2; return 1 2>/dev/null || exit 1; }
 source "$KEV/.venv/bin/activate"
 export V7="$KEV/evals/v7/decision-v7"

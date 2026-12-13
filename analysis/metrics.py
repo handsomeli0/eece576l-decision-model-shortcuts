@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import read_jsonl   # noqa: E402
+from common import read_jsonl, repo_path   # noqa: E402
 
 
 def load_rows(path):
@@ -217,7 +217,8 @@ def main():
     ref_units = None
     if a.reference:
         ref_units, _ = make(probe, load_rows(a.reference))
-    res = {"probe": a.probe, "kind": kind, "rows": a.rows, "reference": a.reference, "units": len(units),
+    res = {"probe": repo_path(a.probe), "kind": kind, "rows": repo_path(a.rows), "reference": repo_path(a.reference),
+           "units": len(units),
            "missing_rows": missing, **analyse(kind, units, ref_units, a.boot)}
     text = json.dumps(res, indent=2)
     if a.out:

@@ -11,7 +11,7 @@ span, so Laya cannot tell them apart (banking77's 77 intents; fine-tuning drops 
 scoring keeps them), and `refused`, questions whose option markers do not fit at all, which are left out. Both depend
 only on the tokenizer and the budget, so they are the same questions for every Laya model and paired comparisons stay
 paired. The metrics are Kev's own (kev.metrics.metrics on the clean questions of knowable records), imported from the
-Kev checkout ($KEV, default ~/eece576l/kev; numpy only).
+Kev checkout ($KEV, default ~/kev; numpy only).
 """
 import argparse
 import json
@@ -28,7 +28,7 @@ import laya
 import laya.agent as laya_agent
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, os.environ.get("KEV") or str(Path.home() / "eece576l" / "kev"))
+sys.path.insert(0, os.environ.get("KEV") or str(Path.home() / "kev"))
 from kev.metrics import grouped_metrics, metrics, scored_rows   # noqa: E402
 from laya_score import MODEL, REVISION, capture_raw_logits, request, temperature   # noqa: E402
 

@@ -1,7 +1,7 @@
 {
-  "probe": "/home/lmh/eece576l/project/probes/out/dv7-test-fr.jsonl",
+  "probe": "probes/out/dv7-test-fr.jsonl",
   "kind": "fr",
-  "rows": "/home/lmh/eece576l/project/runs/e2s4/a1-dv7-test-fr",
+  "rows": "runs/e2s4/a1-dv7-test-fr",
   "reference": null,
   "units": 4800,
   "missing_rows": 0,
