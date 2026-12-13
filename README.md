@@ -50,7 +50,7 @@ probes/review/         a 50-item sample for hand-checking (sample-50.md)
 augment/make.py        A1, A2, A1+A2, C1 training files
 analysis/metrics.py    FR, ΔFR, balanced accuracy, AUC, AUROC, PG, inconsistency, group bootstrap
 analysis/table.py      Tables 1 and 2 (Markdown plus a JSON of every value)
-analysis/seeds.py      every variant minus its same-seed baseline, per seed and averaged (seed 2 plus every runs/e2sN)
+analysis/seeds.py      every variant minus its same-seed baseline, per seed and averaged (seed 2 plus every runs/e2sN; --laya: Laya)
 analysis/figures.py    presentation figures from those JSON files
 analysis/accuracy.py   Kev benchmark accuracy, NLL, ECE, Brier per model, and each variant minus its baseline (--laya: Laya)
 probes/laya_score.py   Laya on the probe files (both option orders), kev.benchmark-format rows
@@ -93,16 +93,17 @@ Everything is deterministic for a given seed (default 2, the seed of Kev's stage
 
 The same experiments on [Laya](https://github.com/NandhaKishorM/laya) (ModernBERT-large encoder, 421M parameters,
 trained with RLCD, REINFORCE against a proper scoring rule), the encoder model Sun et al. tested. Same probe files,
-same training files, same metrics; the results stay apart from Kev's, under `results/laya/` (E1) and
-`results/laya-e2/` (E2 and the cost check). A summary is in `results/laya/README.md`.
+same training files, same metrics; the results stay apart from Kev's, under `results/laya/` (E1),
+`results/laya-e2/` (E2 at seed 2, and the cost check for every seed), `results/laya-e2s3/` and `results/laya-e2s4/`
+(seeds 3 and 4), and `results/laya-seeds/` (the three-seed table). A summary is in `results/laya/README.md`.
 
 - Checkpoint: the English encoder `convaiinnovations/laya` at revision `ed6524f5`, loaded with `laya.load` (not
   `laya.Router`, which may send a request to another checkpoint). Scored in fp32; every probe question under both
   option orders, the raw option logits averaged, as for Kev (`--rotations 2`) and Qwen.
 - Laya renders a noul question's options as `false: ...` / `true: ...` (Kev: `no: ...` / `yes: ...`).
 - E2 fine-tunes the released checkpoint on each training file (baseline = the unmodified file) with Laya's own recipe
-  (`laya.train.finetune`), 2 epochs (Kev's stage-1 count; Laya's default is 4), seed 2, and AdamW in 8 bits, so the
-  full fine-tune fits an 8 GB card. One seed only.
+  (`laya.train.finetune`), 2 epochs (Kev's stage-1 count; Laya's default is 4), and AdamW in 8 bits, so the full
+  fine-tune fits an 8 GB card. Seeds 2, 3 and 4, as for Kev: seed N uses `data/<variant>-sN.jsonl`.
 - Laya cannot tell banking77's 77 options apart within its 192-token question budget: fine-tuning drops those 1,000
   training questions (`options_collapsed`), and the cost check keeps them in and reports them.
 
@@ -116,5 +117,9 @@ scripts/laya_train.sh a1                                # E2: none (baseline), a
 scripts/laya_score.sh a1 runs/laya-train/a1-s2 laya-e2 test
 python analysis/table.py --exp laya-e2 --split test --reference baseline
 scripts/laya_cost.sh a1 runs/laya-train/a1-s2           # accuracy, NLL, ECE, Brier on both test partitions
+scripts/laya_train.sh a1 3                              # seed 3: score into laya-e2s3, cost check as a1-s3
+scripts/laya_score.sh a1 runs/laya-train/a1-s3 laya-e2s3 test
+scripts/laya_cost.sh a1-s3 runs/laya-train/a1-s3
+python analysis/seeds.py --laya --split test            # every variant minus its same-seed baseline, seeds 2-4
 KEV=~/eece576l/kev python analysis/accuracy.py --laya --split test
 ```

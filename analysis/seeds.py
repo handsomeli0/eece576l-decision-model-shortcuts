@@ -9,6 +9,10 @@ A seed is (experiment directory of the variants, experiment directory and name o
 Every resample draws one set of state groups and applies it to every model and seed, so the interval of the average
 reflects question sampling; the spread between the per-seed columns shows seed-to-seed variation (two seeds are too
 few to put an interval on that). Writes results/seeds/table-<split>[-<slice>].{md,json}. Standard library only.
+
+    python analysis/seeds.py --laya --split test               # Laya: seed 2 in runs/laya-e2/, seed N in runs/laya-e2sN/
+Same table for the Laya fine-tunes (scripts/laya_train.sh, scripts/laya_score.sh), each against the Laya baseline of its
+own seed, apart from Kev's. Writes results/laya-seeds/table-<split>[-<slice>].{md,json}.
 """
 import argparse
 import collections
@@ -25,6 +29,8 @@ from analysis.table import SLICES, SUITES                           # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = {2: ("e2", "e1", "baseline"),
          **{int(d.name[3:]): (d.name, d.name, "baseline") for d in sorted((ROOT / "runs").glob("e2s[0-9]*")) if d.name[3:].isdigit()}}
+LAYA_SEEDS = {2: ("laya-e2", "laya-e2", "baseline"),
+              **{int(d.name[8:]): (d.name, d.name, "baseline") for d in sorted((ROOT / "runs").glob("laya-e2s[0-9]*")) if d.name[8:].isdigit()}}
 MODELS = ["a1", "a2", "a1a2", "c1"]
 COLS = [("fr", "kev_seen.delta_fr", "dFR seen"), ("fr", "heldout.delta_fr", "dFR held-out"),
         ("pg", "S1.pg", "PG S1"), ("pg", "S2.pg", "PG S2"), ("pg", "S3.pg", "PG S3")]
@@ -87,7 +93,11 @@ def main():
     ap.add_argument("--split", default="dev")
     ap.add_argument("--slice", choices=list(SLICES), default="all")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--laya", action="store_true", help="the Laya fine-tunes (runs/laya-e2*), apart from Kev's")
     a = ap.parse_args()
+    if a.laya:
+        SEEDS.clear()
+        SEEDS.update(LAYA_SEEDS)
     what, keep_fr, keep_pg = SLICES[a.slice]
     # only the seeds that have scored rows for this split (a seed can exist on dev before it is scored on test)
     for s in [s for s, (exp, _, _) in SEEDS.items() if not list((ROOT / "runs" / exp).glob(f"*-{a.split}-fr"))]:
@@ -114,7 +124,7 @@ def main():
                 cells.append(f"{d['mean']:+.3f}" + (f" [{c[0]:+.2f}, {c[1]:+.2f}]" if c else "") + f" ({per})")
             lines.append(f"| {model} | " + " | ".join(cells) + " |")
     text = "\n".join(lines).strip() + "\n"
-    out = ROOT / "results" / "seeds" / f"table-{a.split}{'' if a.slice == 'all' else '-' + a.slice}.md"
+    out = ROOT / "results" / ("laya-seeds" if a.laya else "seeds") / f"table-{a.split}{'' if a.slice == 'all' else '-' + a.slice}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
     out.with_suffix(".json").write_text(json.dumps({"split": a.split, "slice": a.slice, "seeds": {s: list(v) for s, v in SEEDS.items()},

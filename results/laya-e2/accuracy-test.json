@@ -159,6 +159,262 @@
       0.0436
      ]
     }
+   },
+   "baseline-s3": {
+    "acc": 0.81,
+    "nll": 0.5956030042510561,
+    "ece": 0.05307188728805707,
+    "brier": 0.27171656557707363,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s3-decision"
+   },
+   "a1-s3": {
+    "acc": 0.8058333333333333,
+    "nll": 0.6195447998181114,
+    "ece": 0.05624945200615686,
+    "brier": 0.2772226525077842,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0042,
+     "ci95": [
+      -0.0183,
+      0.01
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0239,
+     "ci95": [
+      -0.0018,
+      0.0509
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0055,
+     "ci95": [
+      -0.0066,
+      0.0185
+     ]
+    }
+   },
+   "a2-s3": {
+    "acc": 0.8091666666666667,
+    "nll": 0.6466479769188419,
+    "ece": 0.0497456619125695,
+    "brier": 0.27114467746119675,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0008,
+     "ci95": [
+      -0.0142,
+      0.0142
+     ]
+    },
+    "delta_nll": {
+     "value": 0.051,
+     "ci95": [
+      0.0086,
+      0.0954
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0006,
+     "ci95": [
+      -0.0149,
+      0.0138
+     ]
+    }
+   },
+   "a1a2-s3": {
+    "acc": 0.8108333333333333,
+    "nll": 0.6485817823766068,
+    "ece": 0.047008004115721716,
+    "brier": 0.2718618041899392,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0008,
+     "ci95": [
+      -0.0142,
+      0.0167
+     ]
+    },
+    "delta_nll": {
+     "value": 0.053,
+     "ci95": [
+      0.013,
+      0.099
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0001,
+     "ci95": [
+      -0.0152,
+      0.016
+     ]
+    }
+   },
+   "c1-s3": {
+    "acc": 0.8,
+    "nll": 0.6500394205956028,
+    "ece": 0.05735821587852664,
+    "brier": 0.2853829987425733,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s3-decision",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.01,
+     "ci95": [
+      -0.0267,
+      0.0067
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0544,
+     "ci95": [
+      0.0178,
+      0.0933
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0137,
+     "ci95": [
+      -0.001,
+      0.0282
+     ]
+    }
+   },
+   "baseline-s4": {
+    "acc": 0.8091666666666667,
+    "nll": 0.5585701491986155,
+    "ece": 0.04587126215269881,
+    "brier": 0.26051575573182423,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s4-decision"
+   },
+   "a1-s4": {
+    "acc": 0.8116666666666666,
+    "nll": 0.5679529015732424,
+    "ece": 0.055842588899083466,
+    "brier": 0.26906579651780904,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s4-decision",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": 0.0025,
+     "ci95": [
+      -0.01,
+      0.015
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0094,
+     "ci95": [
+      -0.0108,
+      0.0305
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0086,
+     "ci95": [
+      -0.0018,
+      0.0197
+     ]
+    }
+   },
+   "a2-s4": {
+    "acc": 0.805,
+    "nll": 0.5958687472929642,
+    "ece": 0.04179527705607363,
+    "brier": 0.2670327265471942,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s4-decision",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": -0.0042,
+     "ci95": [
+      -0.0183,
+      0.01
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0373,
+     "ci95": [
+      0.0077,
+      0.0704
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0065,
+     "ci95": [
+      -0.0056,
+      0.0195
+     ]
+    }
+   },
+   "a1a2-s4": {
+    "acc": 0.8175,
+    "nll": 0.8199842484785486,
+    "ece": 0.041694833036069814,
+    "brier": 0.2713391203776223,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s4-decision",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": 0.0083,
+     "ci95": [
+      -0.0059,
+      0.0233
+     ]
+    },
+    "delta_nll": {
+     "value": 0.2614,
+     "ci95": [
+      0.1663,
+      0.3671
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0108,
+     "ci95": [
+      -0.0043,
+      0.0264
+     ]
+    }
+   },
+   "c1-s4": {
+    "acc": 0.8066666666666666,
+    "nll": 0.720728986942668,
+    "ece": 0.045491230452792936,
+    "brier": 0.27134992832461613,
+    "n": 1200,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s4-decision",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": -0.0025,
+     "ci95": [
+      -0.0175,
+      0.0125
+     ]
+    },
+    "delta_nll": {
+     "value": 0.1622,
+     "ci95": [
+      0.1007,
+      0.23
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0108,
+     "ci95": [
+      -0.0025,
+      0.0252
+     ]
+    }
    }
   },
   "transfer-v4": {
@@ -317,6 +573,262 @@
      "ci95": [
       -0.0179,
       0.0227
+     ]
+    }
+   },
+   "baseline-s3": {
+    "acc": 0.6798780487804879,
+    "nll": 0.7702908686215907,
+    "ece": 0.09459629084122477,
+    "brier": 0.4225338693760959,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s3-transfer"
+   },
+   "a1-s3": {
+    "acc": 0.6737804878048781,
+    "nll": 0.8191971763211485,
+    "ece": 0.09653242278787239,
+    "brier": 0.444275207072858,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": -0.0061,
+     "ci95": [
+      -0.032,
+      0.0183
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0489,
+     "ci95": [
+      0.0147,
+      0.0833
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0217,
+     "ci95": [
+      0.0029,
+      0.041
+     ]
+    }
+   },
+   "a2-s3": {
+    "acc": 0.6844512195121951,
+    "nll": 0.8895432851000409,
+    "ece": 0.13022741694809925,
+    "brier": 0.45067281493723654,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0046,
+     "ci95": [
+      -0.0213,
+      0.0305
+     ]
+    },
+    "delta_nll": {
+     "value": 0.1193,
+     "ci95": [
+      0.0592,
+      0.183
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0281,
+     "ci95": [
+      0.0044,
+      0.0516
+     ]
+    }
+   },
+   "a1a2-s3": {
+    "acc": 0.698170731707317,
+    "nll": 0.7765588351125715,
+    "ece": 0.11360405296125897,
+    "brier": 0.4232359368750172,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0183,
+     "ci95": [
+      -0.0091,
+      0.0457
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0063,
+     "ci95": [
+      -0.0422,
+      0.0538
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0007,
+     "ci95": [
+      -0.0211,
+      0.0225
+     ]
+    }
+   },
+   "c1-s3": {
+    "acc": 0.698170731707317,
+    "nll": 0.7967621002775385,
+    "ece": 0.12041192537230772,
+    "brier": 0.4209298473863451,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s3-transfer",
+    "reference": "baseline-s3",
+    "delta_acc": {
+     "value": 0.0183,
+     "ci95": [
+      -0.0091,
+      0.0457
+     ]
+    },
+    "delta_nll": {
+     "value": 0.0265,
+     "ci95": [
+      -0.0339,
+      0.0937
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0016,
+     "ci95": [
+      -0.0283,
+      0.0261
+     ]
+    }
+   },
+   "baseline-s4": {
+    "acc": 0.6692073170731707,
+    "nll": 0.7988547953370229,
+    "ece": 0.12326696034110071,
+    "brier": 0.4462918829316546,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/baseline-s4-transfer"
+   },
+   "a1-s4": {
+    "acc": 0.6661585365853658,
+    "nll": 0.7796462410386964,
+    "ece": 0.107472284703602,
+    "brier": 0.43938832577343234,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1-s4-transfer",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": -0.003,
+     "ci95": [
+      -0.032,
+      0.0244
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0192,
+     "ci95": [
+      -0.0488,
+      0.0121
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0069,
+     "ci95": [
+      -0.0246,
+      0.0118
+     ]
+    }
+   },
+   "a2-s4": {
+    "acc": 0.6737804878048781,
+    "nll": 0.7595437520347041,
+    "ece": 0.08058285951799474,
+    "brier": 0.42347633145013747,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a2-s4-transfer",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": 0.0046,
+     "ci95": [
+      -0.0183,
+      0.0274
+     ]
+    },
+    "delta_nll": {
+     "value": -0.0393,
+     "ci95": [
+      -0.0751,
+      -0.0063
+     ]
+    },
+    "delta_brier": {
+     "value": -0.0228,
+     "ci95": [
+      -0.0423,
+      -0.0031
+     ]
+    }
+   },
+   "a1a2-s4": {
+    "acc": 0.6692073170731707,
+    "nll": 1.1277972254330435,
+    "ece": 0.14150603271213436,
+    "brier": 0.4637962419514369,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/a1a2-s4-transfer",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": 0.0,
+     "ci95": [
+      -0.0244,
+      0.0259
+     ]
+    },
+    "delta_nll": {
+     "value": 0.3289,
+     "ci95": [
+      0.2152,
+      0.4509
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0175,
+     "ci95": [
+      -0.0076,
+      0.0417
+     ]
+    }
+   },
+   "c1-s4": {
+    "acc": 0.6722560975609756,
+    "nll": 0.9745726364813252,
+    "ece": 0.12229648637176356,
+    "brier": 0.45564176264312345,
+    "n": 656,
+    "dir": "/home/lmh/eece576l/project/runs/laya-test/c1-s4-transfer",
+    "reference": "baseline-s4",
+    "delta_acc": {
+     "value": 0.003,
+     "ci95": [
+      -0.0198,
+      0.0274
+     ]
+    },
+    "delta_nll": {
+     "value": 0.1757,
+     "ci95": [
+      0.0991,
+      0.2567
+     ]
+    },
+    "delta_brier": {
+     "value": 0.0093,
+     "ci95": [
+      -0.0117,
+      0.0311
      ]
     }
    }

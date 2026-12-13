@@ -119,7 +119,8 @@ def main():
                  "are compared with the seed-3 baseline.")
     if a.laya:
         lines[-1] = ("\nΔ = model minus reference (paired cluster bootstrap, micro). Lower NLL is better. The variants are "
-                     "compared with the Laya baseline, and the baseline with the released checkpoint (laya).")
+                     "compared with the Laya baseline of the same seed (a1-s3 with baseline-s3), and the seed-2 baseline with the "
+                     "released checkpoint (laya).")
     text = "\n".join(lines).strip() + "\n"
     out = ROOT / "results" / ("laya-e2" if a.laya else "accuracy") / (f"accuracy-{a.split}.md" if a.laya else f"table-{a.split}.md")
     out.parent.mkdir(parents=True, exist_ok=True)
