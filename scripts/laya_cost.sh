@@ -6,8 +6,8 @@
 # Writes runs/laya-test/<name>-{decision,transfer}/. Then: python analysis/accuracy.py --laya --split test
 set -euo pipefail
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LAYA_VENV="${LAYA_VENV:-$HOME/laya-env}"
-export KEV="${KEV:-$HOME/kev}"
+LAYA_VENV="${LAYA_VENV:-$PROJ/.venv-laya}"
+export KEV="${KEV:-$PROJ/third_party/kev}"
 source "$LAYA_VENV/bin/activate"
 name=$1; model=$2
 [ -e "$model" ] && model=$(realpath "$model")

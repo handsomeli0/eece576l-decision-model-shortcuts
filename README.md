@@ -123,13 +123,14 @@ runs.md                log of every GPU run: command, time, memory
 
 ## Running it
 
-Kev's experiments need a Kev checkout at the pinned commit with its `.venv` set up (see Kev's README; on Windows, use
-WSL2 with `triton==3.7.1`). The scripts find it through `KEV` (default `~/kev`). The analysis code is standard-library
-Python. One 8 GB GPU is enough for everything.
+Kev's experiments need Kev at the pinned commit with its `.venv` set up. `git clone --recursive` puts it in
+`third_party/kev`, which the scripts use by default; set it up there as Kev's README describes (on Windows, use WSL2
+with `triton==3.7.1`). To use another Kev checkout at the same commit, set `KEV` to it. The analysis code is
+standard-library Python. One 8 GB GPU is enough for everything.
 
 ```bash
 git clone --recursive <repository URL> && cd <repository>
-export KEV=~/kev                   # a Kev checkout at the commit of third_party/kev, with .venv set up
+# set up Kev's .venv in third_party/kev (Kev's README), or: export KEV=/path/to/another/kev/checkout
 scripts/check_kev.sh               # the Kev commit matches the pin
 scripts/prepare.sh                 # export the train split, build the probes and every training variant (CPU, minutes)
 scripts/check_data_path.sh         # 30 steps: training from our exported file equals training from the suite
@@ -162,11 +163,11 @@ The same probe files, training files and metrics, run on Laya. A summary of the 
 - Laya cannot tell banking77's 77 options apart within its 192-token question budget. Fine-tuning drops those 1,000
   training questions (`options_collapsed`), and the cost check keeps them in and reports them.
 
-Laya needs its own environment, because it needs a newer `transformers` than Kev pins. The scripts find it through
-`LAYA_VENV` (default `~/laya-env`).
+Laya needs its own environment, because it needs a newer `transformers` than Kev pins. The scripts use `.venv-laya`
+in the repository by default; set `LAYA_VENV` to use another one.
 
 ```bash
-uv venv ~/laya-env --python 3.12 && source ~/laya-env/bin/activate
+uv venv .venv-laya --python 3.12 && source .venv-laya/bin/activate
 uv pip install torch==2.8.0 laya==0.6.0 bitsandbytes
 scripts/laya_e1.sh dev                                  # E1 on Laya, about 20 min
 scripts/laya_train.sh a1                                # E2: none (baseline), a1, a2, a1a2, c1; 24-34 min each
@@ -177,5 +178,5 @@ scripts/laya_train.sh a1 3                              # seed 3: score into lay
 scripts/laya_score.sh a1 runs/laya-train/a1-s3 laya-e2s3 test
 scripts/laya_cost.sh a1-s3 runs/laya-train/a1-s3
 python analysis/seeds.py --laya --split test            # every variant minus its same-seed baseline, seeds 2-4
-python analysis/accuracy.py --laya --split test         # needs KEV (Kev's metrics)
+python analysis/accuracy.py --laya --split test         # uses Kev's metrics from $KEV (default third_party/kev)
 ```

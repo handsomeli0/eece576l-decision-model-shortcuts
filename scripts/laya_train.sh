@@ -5,7 +5,7 @@
 #   scripts/laya_score.sh <name> runs/laya-train/<variant>-s<seed> laya-e2 <split>
 set -euo pipefail
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LAYA_VENV="${LAYA_VENV:-$HOME/laya-env}"
+LAYA_VENV="${LAYA_VENV:-$PROJ/.venv-laya}"
 [ -f "$LAYA_VENV/bin/activate" ] || { echo "no Laya venv at $LAYA_VENV (set LAYA_VENV=...)" >&2; exit 1; }
 v=$1; seed=${2:-2}
 data="$PROJ/data/$v-s$seed.jsonl"; out="$PROJ/runs/laya-train/$v-s$seed"
