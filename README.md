@@ -124,16 +124,21 @@ runs.md                log of every GPU run: command, time, memory
 ## Running it
 
 Kev's experiments need Kev at the pinned commit with its `.venv` set up. `git clone --recursive` puts it in
-`third_party/kev`, which the scripts use by default; set it up there as Kev's README describes (on Windows, use WSL2
-with `triton==3.7.1`). To use another Kev checkout at the same commit, set `KEV` to it. The analysis code is
-standard-library Python. One 8 GB GPU is enough for everything.
+`third_party/kev`, which the scripts use by default. Set up its `.venv` there with [uv](https://docs.astral.sh/uv/),
+plus the CUDA kernels Kev uses for Qwen3.5 (the same versions as Kev's Modal image; on Windows, use WSL2). To use
+another Kev checkout at the same commit, set `KEV` to it. The analysis code is standard-library Python. One 8 GB GPU
+is enough for everything.
 
 ```bash
 git clone --recursive <repository URL> && cd <repository>
-# set up Kev's .venv in third_party/kev (Kev's README), or: export KEV=/path/to/another/kev/checkout
+cd third_party/kev && uv sync
+uv pip install flash-linear-attention==0.5.2 triton==3.7.1
+uv pip install --no-deps "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0%2Bcu12torch2.8cxx11abiTRUE-cp313-cp313-linux_x86_64.whl"
+cd ../..
 scripts/check_kev.sh               # the Kev commit matches the pin
 scripts/prepare.sh                 # export the train split, build the probes and every training variant (CPU, minutes)
-scripts/check_data_path.sh         # 30 steps: training from our exported file equals training from the suite
+scripts/check_data_path.sh         # 30 steps: training from our exported file matches training from the suite
+scripts/train.sh none              # the E2 baseline: Kev's stage-1 recipe on the unmodified training file (about 1.7 h)
 scripts/e1.sh dev                  # E1 on the development splits
 scripts/train.sh a1                # E2 variants: a1, a2, a1a2, c1 (one at a time, about 2 h each)
 scripts/score.sh a1 runs/train/a1-s2 e2 dev
@@ -146,7 +151,8 @@ scripts/tables.sh dev              # every table, including slices (policy, node
 - The test splits are scored once, at the end, for every model: `scripts/test_all.sh` (about 8.5 h; it skips finished
   steps, so it can be restarted). It ends with `analysis/accuracy.py --split test` and `scripts/tables.sh test`.
 - Figures: `python analysis/figures.py --table results/e2/table-dev-vs-baseline.json` (needs matplotlib).
-- Everything is deterministic for a given seed (default 2, the seed of Kev's stage-1 run).
+- The default seed is 2, the seed of Kev's stage-1 run. GPU training is not bit-for-bit repeatable: two runs with
+  the same seed differ by about 0.01 in the loss, so a rerun matches the committed results closely, not exactly.
 
 ## Laya
 
